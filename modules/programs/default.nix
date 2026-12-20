@@ -11,5 +11,6 @@
     ./pimsync.nix
     ./rclone.nix
     ./uv.nix
+    ./yt-dlp.nix
   ];
 }
