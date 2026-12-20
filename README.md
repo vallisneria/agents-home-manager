@@ -2,14 +2,34 @@
 
 에이전트가 사용할 작업 환경을 선언적으로 관리하는 home-manager.
 
-## 최초 실행 절차
+## 최초 실행 및 업데이트 절차
+
+### 0. 실행 환경 확인
+
+- macOS에 Nix와 home-manager가 설치된 Apple Silicon Mac
+- `hermes` 사용자 계정과 `/Users/hermes` 디렉토리가 존재하는 것
+- `/Users/hermes` 아래에 이 저장소가 존재하는 것 (권장: `/Users/hermes/.config/home-manager`)
+- `hermes` 계정으로 로그인된 셸에서 이 저장소 루트로 이동해 작업
+
+을 전제로 합니다. 환경이 일치하는지 확인해주세요.
+
+### 1. 변수 입력
+
+최초 실행 시에는 `personal.example.nix`를 복사해 빈칸을 채우고, 업데이트 시에는 `personal.example.nix`에서 추가된 필드를 확인해 옮겨 적습니다.
 
 ```sh
-cp personal.example.nix personal.nix
+cp -n personal.example.nix personal.nix
 
 # 새로 생성된 파일에서 빈 칸을 채웁니다.
 vim personal.nix
+```
 
+### 2. 암호 등록
+
+최초 실행 시에는 아래 키를 전부 입력하고, 업데이트 시에는 이전에 입력하지 않았던 키만 추가합니다.
+
+```sh
+# Apple 사이트에서 발급한 앱 전용 암호를 입력합니다.
 security add-generic-password \
   -a "hermes" \
   -s "icloud-email-password" \
@@ -19,9 +39,12 @@ security add-generic-password \
   -a "hermes" \
   -s "icloud-calendar-password" \
   -w
+```
 
-make build
-make switch
+### 3. 빌드 및 적용
+
+```sh
+make build && make switch
 ```
 
 ## 작성 규칙
