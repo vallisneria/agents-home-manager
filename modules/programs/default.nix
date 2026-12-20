@@ -9,6 +9,7 @@
     ./khal.nix
     ./node-exporter.nix
     ./pimsync.nix
+    ./rclone.nix
     ./uv.nix
   ];
 }
