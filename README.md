@@ -22,6 +22,7 @@ Skill 등을 통해 허용된 작업과 금지된 작업을 명시할 수는 있
 나중에 시간이 났을 때 시도해 볼 아이디어를 간단하게 적어 두었습니다.
 
 - 도구와 에이전트 사이에 자연어 권한 문서로 접근통제를 수행하는 작은 에이전트 두기
+- [OneCLI](https://github.com/onecli/onecli)나 [Agent Vault](https://github.com/Infisical/agent-vault)와 같이 인증정보를 중개하는 프록시를 사용해 HTTP(S) 레이어에서 접근통제 수행하기
 
 ---
 
